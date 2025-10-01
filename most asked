@@ -1,0 +1,214 @@
+
+---
+
+# 📘 System Design – Most Asked Interview Questions with Answers
+
+---
+
+### **Q1. What is System Design?**
+
+**Answer:**
+System Design is the process of **designing the architecture, components, modules, interfaces, and data flow** of a software system to meet specified requirements. It involves **high-level design (HLD)** and **low-level design (LLD)**.
+
+---
+
+### **Q2. Difference between High-Level Design (HLD) and Low-Level Design (LLD)?**
+
+* **HLD:** Describes overall system architecture, modules, and interactions (big picture).
+* **LLD:** Describes detailed logic, class diagrams, DB schema, and pseudo-code.
+
+---
+
+### **Q3. How do you design a URL Shortener (like Bitly)?**
+
+**Answer (Key Points):**
+
+* Use **Hashing** to convert long URL → short code.
+* Store mapping in **Database**.
+* Handle collisions using techniques like **Base62 encoding**.
+* Add **Caching (Redis)** for fast lookups.
+* Support **high availability** with replication and load balancing.
+
+---
+
+### **Q4. What is Load Balancing?**
+
+**Answer:**
+Load balancing distributes **incoming network traffic across multiple servers** to ensure:
+
+* Reliability
+* Scalability
+* Fault tolerance
+  Example: Round Robin, Least Connections, Consistent Hashing.
+
+---
+
+### **Q5. What is Caching? Why is it important in system design?**
+
+**Answer:**
+Caching stores **frequently accessed data in memory** for faster retrieval.
+Benefits:
+
+* Reduces database load.
+* Improves latency.
+* Handles high traffic efficiently.
+  Examples: **Redis, Memcached**.
+
+---
+
+### **Q6. How do you design a Messaging Queue System (like Kafka/RabbitMQ)?**
+
+**Answer (Key Points):**
+
+* **Producers** push messages into queue.
+* **Consumers** pull messages.
+* Ensure **durability** (persistent storage).
+* Support **scalability** via partitioning.
+* Provide **at least once/at most once/exactly once** delivery guarantees.
+
+---
+
+### **Q7. Difference between SQL and NoSQL databases?**
+
+* **SQL:** Structured data, relational, ACID compliance (MySQL, PostgreSQL).
+* **NoSQL:** Unstructured/semi-structured, schema-less, high scalability (MongoDB, Cassandra).
+
+---
+
+### **Q8. How do you design a scalable chat application (like WhatsApp)?**
+
+**Answer (Key Points):**
+
+* Use **WebSockets** for real-time communication.
+* Messages stored in **persistent DB** (SQL/NoSQL).
+* Use **Message Queue (Kafka/RabbitMQ)** for delivery.
+* **Replication & sharding** for scalability.
+* **End-to-End encryption** for security.
+
+---
+
+### **Q9. What is CAP Theorem?**
+
+**Answer:**
+CAP Theorem states that a distributed system can provide only **two out of three guarantees**:
+
+* **Consistency (C):** Every read receives the latest write.
+* **Availability (A):** Every request receives a response.
+* **Partition Tolerance (P):** System continues to work despite network failures.
+
+---
+
+### **Q10. How would you design an Online Ticket Booking System (like BookMyShow)?**
+
+**Answer (Key Points):**
+
+* **Database design:** Movies, Shows, Seats, Bookings.
+* **Concurrency control:** Prevent double-booking with **locks/transactions**.
+* **Load Balancing** for high traffic.
+* **Caching (Redis)** for seat availability lookups.
+* **Payment gateway integration** with retries.
+
+---
+
+### **Q11. What is Sharding?**
+
+**Answer:**
+Sharding is **splitting large databases into smaller parts (shards)** to distribute load. Each shard holds a subset of data.
+Example: Users A–M in one shard, N–Z in another.
+
+---
+
+### **Q12. How do you design a Content Delivery Network (CDN)?**
+
+**Answer:**
+
+* Place **edge servers** near users to cache static content (images, videos, files).
+* Use **Geo-DNS** for routing.
+* Improves latency and reduces load on origin servers.
+
+---
+
+### **Q13. Difference between Monolithic and Microservices Architecture?**
+
+* **Monolithic:** Single codebase, tightly coupled, harder to scale.
+* **Microservices:** Independent services, loosely coupled, easier to scale, but adds complexity in communication.
+
+---
+
+### **Q14. How would you design an E-commerce System (like Amazon/Flipkart)?**
+
+**Answer (Key Points):**
+
+* **Catalog Service:** Product info.
+* **User Service:** Profiles, authentication.
+* **Order Service:** Order tracking.
+* **Cart Service:** Session-based cart storage.
+* **Payment Service:** Payment handling.
+* **Search Service:** ElasticSearch for fast search.
+* **Microservices + Load Balancing + Database Sharding.**
+
+---
+
+### **Q15. What is the difference between Horizontal and Vertical Scaling?**
+
+* **Horizontal Scaling:** Add more servers (scale out).
+* **Vertical Scaling:** Increase resources of a single server (scale up).
+
+---
+
+### **Q16. How do you design a Logging & Monitoring System?**
+
+**Answer (Key Points):**
+
+* Collect logs from all services (Logstash, Fluentd).
+* Store in **centralized system (ELK Stack, Splunk)**.
+* Monitor with **Prometheus + Grafana**.
+* Use **alerts** for failures.
+
+---
+
+### **Q17. How would you design a News Feed System (like Facebook/Twitter)?**
+
+**Answer (Key Points):**
+
+* **Fan-out on Write:** Push updates to followers’ feeds.
+* **Fan-out on Read:** Generate feed dynamically when requested.
+* Use **Caching** (Redis) for hot feeds.
+* Store posts in **NoSQL DB** for fast writes.
+
+---
+
+### **Q18. What is Rate Limiting and how to implement it?**
+
+**Answer:**
+Rate limiting controls the **number of requests a user can make** in a given time.
+Implementation:
+
+* **Token Bucket Algorithm**
+* **Leaky Bucket Algorithm**
+* API Gateway (like NGINX, Kong)
+
+---
+
+### **Q19. How do you ensure Fault Tolerance in System Design?**
+
+**Answer:**
+
+* **Replication** of services.
+* **Failover mechanisms**.
+* **Load balancers** to route traffic.
+* **Monitoring & alerting** systems.
+
+---
+
+### **Q20. How would you design YouTube/Video Streaming Platform?**
+
+**Answer (Key Points):**
+
+* Store videos in **distributed storage (S3, HDFS)**.
+* Use **CDN** for global delivery.
+* Transcode videos into multiple resolutions.
+* Use **Message Queues** for video processing pipelines.
+* Metadata stored in **SQL/NoSQL**.
+
+---
